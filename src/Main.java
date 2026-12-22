@@ -1,6 +1,7 @@
-
 import java.io.IOException;
 import java.net.ServerSocket;
+import java.io.InputStream;
+import java.net.Socket;
 
 public class Main {
 
@@ -16,10 +17,15 @@ public class Main {
 
             while (true) {
 
-                // Wait for client connection
-                server.accept();
-
+                Socket client = server.accept();
                 System.out.println("Client Connected!");
+
+                InputStream input = client.getInputStream();
+                byte[] buffer = new byte[1024];
+                int count = input.read(buffer);
+
+                System.out.println("Bytes received : " + count);
+                System.out.println(new String(buffer, 0, count));
 
             }
 
