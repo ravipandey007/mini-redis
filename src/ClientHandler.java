@@ -15,18 +15,25 @@ public class ClientHandler {
         System.out.println("Client Connected!");
 
         InputStream input = client.getInputStream();
+        OutputStream output = client.getOutputStream();
         byte[] buffer = new byte[1024];
-        int count = input.read(buffer);
 
-        String message = new String(buffer, 0, count);
-        System.out.println("Bytes received : " + count);
-        System.out.println(message);
+        while (true) {
+            int count = input.read(buffer);
+            if (count == -1) {
+                System.out.println("Client disconnected");
+                break;
+            }
 
-        if (message.contains("PING")) {
-            OutputStream output = client.getOutputStream();
-            output.write("+PONG\r\n".getBytes());
-            output.flush();
-            System.out.println("Replied : PONG");
+            String message = new String(buffer, 0, count);
+            System.out.println("Bytes received : " + count);
+            System.out.println(message);
+
+            if (message.contains("PING")) {
+                output.write("+PONG\r\n".getBytes());
+                output.flush();
+                System.out.println("Replied : PONG");
+            }
         }
     }
 }
