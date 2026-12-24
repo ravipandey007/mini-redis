@@ -15,8 +15,8 @@ public class ClientHandler {
         System.out.println("Client Connected!");
 
         InputStream input = client.getInputStream();
-        OutputStream output = client.getOutputStream();
         byte[] buffer = new byte[1024];
+        OutputStream output = client.getOutputStream();
 
         while (true) {
             int count = input.read(buffer);
